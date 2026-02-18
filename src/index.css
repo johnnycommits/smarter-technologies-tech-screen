@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Use Inter as the Geist stand-in — same proportions, same feel */
+@layer base {
+  html, body, #root {
+    height: 100%;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Subtle dot-grid canvas texture matching the Figma background */
+  .canvas-grid {
+    background-color: #f5f5f5;
+    background-image: radial-gradient(circle, #d4d4d4 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
