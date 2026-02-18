@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { motion } from 'framer-motion'
 
 /**
@@ -18,9 +19,10 @@ import { motion } from 'framer-motion'
 const ACCENT = '#A500DD'
 const LINE_WIDTH = 2
 // Total height of the connector SVG
-const HEIGHT = 56
+const HEIGHT = 99
 
 export default function ConnectionLine() {
+  const clipId = `reveal-clip-${useId()}`
   return (
     <div
       className="relative z-10 flex justify-center"
@@ -35,16 +37,22 @@ export default function ConnectionLine() {
         xmlns="http://www.w3.org/2000/svg"
         className="overflow-visible"
       >
-        {/* ── Animated vertical line ─────────────────────────── */}
-        {/* No top circle — the previous node's bottom handle serves as
-            the output handle. The line starts from the very top of this
-            SVG (which sits directly below that circle). */}
-        <motion.g
-          initial={{ scaleY: 0 }}
-          animate={{ scaleY: 1 }}
-          transition={{ duration: 0.35, ease: 'easeOut', delay: 0.1 }}
-          style={{ transformOrigin: '6px 0px' }}
-        >
+        {/* ── Clip-path that reveals top → bottom ────────────── */}
+        <defs>
+          <clipPath id={clipId}>
+            <motion.rect
+              x={0}
+              y={0}
+              width={12}
+              initial={{ height: 0 }}
+              animate={{ height: HEIGHT }}
+              transition={{ duration: 0.45, ease: 'easeOut', delay: 0.1 }}
+            />
+          </clipPath>
+        </defs>
+
+        <g clipPath={`url(#${clipId})`}>
+          {/* Vertical line */}
           <line
             x1={6}
             y1={6}
@@ -53,19 +61,13 @@ export default function ConnectionLine() {
             stroke={ACCENT}
             strokeWidth={LINE_WIDTH}
           />
-        </motion.g>
 
-        {/* ── Arrowhead (drawn after line) ───────────────────── */}
-        <motion.g
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.2, delay: 0.38 }}
-        >
+          {/* Arrowhead */}
           <path
             d={`M 0 ${HEIGHT - 18} L 6 ${HEIGHT - 8} L 12 ${HEIGHT - 18} Z`}
             fill={ACCENT}
           />
-        </motion.g>
+        </g>
 
       </svg>
     </div>
