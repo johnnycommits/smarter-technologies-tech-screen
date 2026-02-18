@@ -11,11 +11,11 @@ import { motion } from 'framer-motion'
  * Note: the top output handle is part of WorkflowNode (always rendered
  * at the bottom of every card). This connector just bridges the gap.
  *
- * Color: #a855f7  (purple accent visible in the Figma screenshot)
+ * Color: #A500DD  (purple accent from Figma)
  * Height: 56px
  */
 
-const ACCENT = '#a855f7'
+const ACCENT = '#A500DD'
 const LINE_WIDTH = 2
 // Total height of the connector SVG
 const HEIGHT = 56
@@ -62,34 +62,11 @@ export default function ConnectionLine() {
           transition={{ duration: 0.2, delay: 0.38 }}
         >
           <path
-            d={`M 3 ${HEIGHT - 15} L 6 ${HEIGHT - 9} L 9 ${HEIGHT - 15}`}
-            stroke={ACCENT}
-            strokeWidth={LINE_WIDTH}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            fill="none"
+            d={`M 0 ${HEIGHT - 18} L 6 ${HEIGHT - 8} L 12 ${HEIGHT - 18} Z`}
+            fill={ACCENT}
           />
         </motion.g>
 
-        {/* ── Bottom handle circle ───────────────────────────── */}
-        {/* Matches the node's output handle: 12px total (r=5 + 2px stroke).
-            Centered at the SVG bottom edge so it overlaps the next node's
-            top, mirroring how the output handle overlaps the card bottom. */}
-        <motion.g
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.2, delay: 0.42, type: 'spring', stiffness: 300, damping: 20 }}
-          style={{ transformOrigin: `6px ${HEIGHT}px` }}
-        >
-          <circle
-            cx={6}
-            cy={HEIGHT}
-            r={5}
-            stroke={ACCENT}
-            strokeWidth={LINE_WIDTH}
-            fill="white"
-          />
-        </motion.g>
       </svg>
     </div>
   )

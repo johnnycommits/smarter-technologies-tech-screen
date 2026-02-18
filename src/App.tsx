@@ -6,7 +6,6 @@ import ConnectionLine from './components/ConnectionLine'
 import type { WorkflowNodeData } from './types'
 
 // ── Predefined questions ────────────────────────────────────────────────────
-// Rotated in order; wraps around so you can always keep adding.
 const QUESTIONS = [
   'What percentage does the plan cover for co-insurance on diagnostic lab services?',
   'What is the annual deductible for in-network providers?',
@@ -39,12 +38,14 @@ export default function App() {
   // Starts at nodes.length (1) so the first added node gets order = 2.
   const counterRef = useRef(nodes.length)
 
+  const allQuestionsUsed = nodes.length >= QUESTIONS.length
+
   const handleAddNode = useCallback(() => {
     const newOrder = counterRef.current + 1
+    if (newOrder > QUESTIONS.length) return
     counterRef.current = newOrder
 
-    // Rotate through the predefined questions (0-indexed, skip first which is already there)
-    const questionIndex = (newOrder - 1) % QUESTIONS.length
+    const questionIndex = newOrder - 1
     const newNode: WorkflowNodeData = {
       id: `${uid}-node-${newOrder}`,
       question: QUESTIONS[questionIndex],
@@ -89,10 +90,10 @@ export default function App() {
         {/* Right: primary action */}
         <button
           onClick={handleAddNode}
-          className="
+          disabled={allQuestionsUsed}
+          className={`
             inline-flex items-center gap-2
             h-9 px-4
-            bg-accent hover:bg-accent-dark
             text-white text-sm font-medium
             rounded-md
             shadow-btn
@@ -101,7 +102,11 @@ export default function App() {
             focus-visible:ring-2
             focus-visible:ring-accent
             focus-visible:ring-offset-2
-          "
+            ${allQuestionsUsed
+              ? 'bg-gray-300 cursor-not-allowed'
+              : 'bg-accent hover:bg-accent-dark active:bg-accent-dark'
+            }
+          `}
           aria-label="Add a new question node to the workflow"
         >
           <Plus size={16} aria-hidden="true" strokeWidth={2.5} />

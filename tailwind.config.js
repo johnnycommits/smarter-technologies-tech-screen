@@ -18,8 +18,8 @@ export default {
         primary: '#171717',
         'primary-foreground': '#fafafa',
         // Connection line accent — the purple/magenta from the screenshot
-        accent: '#a855f7',
-        'accent-dark': '#9333ea',
+        accent: '#A500DD',
+        'accent-dark': '#8A00B8',
       },
       borderRadius: {
         node: '14px',

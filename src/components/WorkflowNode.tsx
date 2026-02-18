@@ -30,8 +30,19 @@ const WorkflowNode = forwardRef<HTMLDivElement, WorkflowNodeProps>(
         className="relative w-[295px]"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: 'easeOut', delay: isFirst ? 0 : 0.65 }}
+        transition={{ duration: 0.4, ease: 'easeOut', delay: isFirst ? 0 : 0.45 }}
       >
+
+        {/* ── Top input handle ─────────────────────────────────── */}
+        <div
+          aria-hidden="true"
+          className="
+            absolute top-0 left-1/2
+            -translate-x-1/2 -translate-y-1/2
+            w-3 h-3 rounded-full
+            bg-white border-2 border-accent
+          "
+        />
 
         {/* ── Card ──────────────────────────────────────────────── */}
         <div
