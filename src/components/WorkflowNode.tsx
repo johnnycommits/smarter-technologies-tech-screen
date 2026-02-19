@@ -49,6 +49,7 @@ const WorkflowNode = forwardRef<HTMLDivElement, WorkflowNodeProps>(
           tabIndex={0}
           role="article"
           aria-labelledby={`node-title-${node.id}`}
+          aria-describedby={`node-body-${node.id}`}
           className="
             bg-white
             border border-border
@@ -99,7 +100,7 @@ const WorkflowNode = forwardRef<HTMLDivElement, WorkflowNodeProps>(
 
           {/* ── Card Body ─────────────────────────────────────── */}
           <div className="px-3 pt-3 pb-6">
-            <p className="text-sm font-normal text-primary leading-5">
+            <p id={`node-body-${node.id}`} className="text-sm font-normal text-primary leading-5">
               {node.question}
             </p>
           </div>
